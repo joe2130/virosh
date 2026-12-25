@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand: #a6ce39;
+  --color-brand-dark: #82a923;
+  /* Accessible green for small text and icons on light backgrounds (6:1 on off-white). */
+  --color-brand-ink: #4d6812;
+  --color-sun: #f2c52c;
+  --color-flame: #e53935;
+  --color-paper: #f5f6f2;
+  --color-mist: #ecefe8;
+  --color-night: #101310;
+  --color-coal: #171c17;
+  --color-ink: #151915;
+  /* Darker than the palette's #737A70, which falls short of 4.5:1 on off-white. */
+  --color-muted: #5b6258;
+  --color-fog: #a9b0a5;
+  --color-line: rgb(20 30 20 / 0.12);
+  --color-line-dark: rgb(255 255 255 / 0.12);
+
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button, [role='button'], select { cursor: pointer; }
+  ::selection { background: var(--color-brand); color: var(--color-ink); }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-dark);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-brand); }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.4vw, 4rem);
+  }
+  .display-1 {
+    font-size: clamp(2.6rem, 5.5vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  .display-2 {
+    font-size: clamp(2.1rem, 4.3vw, 4rem);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.038em;
+  }
+  .display-3 {
+    font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .lede {
+    font-size: clamp(1.08rem, 1.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 85% 85% at 65% 40%, #000 20%, transparent 78%);
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.07;
+  }
+  .photo { filter: saturate(0.72) contrast(1.04); }
+
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.5s var(--ease-brand);
+  }
+  .link-line:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+  .field {
+    width: 100%;
+    border: 1px solid rgb(20 30 20 / 0.46);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0.8rem 0.95rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:hover { border-color: var(--color-ink); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand-ink);
+    box-shadow: 0 0 0 3px rgb(166 206 57 / 0.4);
+  }
+  .field[aria-invalid='true'] { border-color: #b3211e; }
+}
+
+/* Ambient loops live in CSS so one media query can switch them all off. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes glow { 50% { transform: translate(-4%, 5%) scale(1.12); opacity: 0.75; } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes flow { to { stroke-dashoffset: -120; } }
+@keyframes pulse-soft { 50% { opacity: 0.35; } }
+@keyframes scan { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(var(--scan-x), var(--scan-y)); } }
+
+.a-marquee { animation: marquee 48s linear infinite; }
+.marquee:hover .a-marquee, .marquee:focus-within .a-marquee { animation-play-state: paused; }
+.a-glow { animation: glow 14s ease-in-out infinite; }
+.a-float { animation: float 9s ease-in-out infinite; }
+.a-spin { animation: spin-slow 38s linear infinite; }
+.a-spin-rev { animation: spin-slow 56s linear infinite reverse; }
+.a-flow { stroke-dasharray: 14 106; animation: flow 3.6s linear infinite; }
+.a-pulse { animation: pulse-soft 4s ease-in-out infinite; }
+.a-scan { animation: scan 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
